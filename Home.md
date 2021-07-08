@@ -1,10 +1,10 @@
 # Technical documentation
-## [[Setup]]
+### [[Setup]]
 
-## [[REST endpoints]]
+### [[REST endpoints]]
 
-## [[Services]]
+### [[Services]]
 
-## [[Import system]]
+### [[Import system]]
 
-## [[Machine learning]]
+### [[Machine learning]]
