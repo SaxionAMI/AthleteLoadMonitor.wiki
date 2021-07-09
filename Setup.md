@@ -9,7 +9,7 @@
 
 ## Helper scripts
 
-There are several scripts that help to set up the environment of this application.
+There are several scripts that help to set up the environment of this application (see /start-scripts/initialize-scripts)
 
 **create_initial_data.py**
 
