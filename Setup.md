@@ -11,7 +11,7 @@
 
 There are several scripts that help to set up the environment of this application (location: /scripts/initialize-scripts)
 
-**create_initial_data.py**
+### create_initial_data.py
 
 This script creates the initial data needed for an application. Mainly it created a database called "general" and creates an administrator with these credentials:
 
@@ -23,7 +23,7 @@ Command to execute the script:
     python create_initial_data.py
 
 
-**import_configuration.py**
+### import_configuration.py
 
 Script used for importing configuration of the import system. For this script, there are required two arguments, database name, and filename. The file needs to be placed in the **data** folder within the **initialize-scripts** folder.
 
@@ -40,7 +40,7 @@ Example:
 
 Import configuration needs to have a specific structure. Detailed information can be found in the chapter "Import System"
 
-**import_ml_configuration.py**
+### import_ml_configuration.py
 
 Script used for importing machine learning configuration. For this script, there are required two arguments, database name, and filename. The file needs to be placed in the **data** folder within the **ext_scripts** folder.
 
