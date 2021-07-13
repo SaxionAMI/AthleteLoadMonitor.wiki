@@ -51,7 +51,7 @@
 | field_name | String | A field that is used for mapping with other training records |
 | tolerance_s | Integer | A value that is used to get an applicable range of preexisting records and map too. If tolerance is 0 exact value will be used. In the system used to map timestamps |
 
-[[https://github.com/SaxionAMI/AthleteLoadMonitor/blob/main/resources/config_diagram.png]]
+![](https://github.com/SaxionAMI/AthleteLoadMonitor/blob/main/resources/config_diagram.png)
 
 ## Example full record
 
