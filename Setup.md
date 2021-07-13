@@ -1,6 +1,6 @@
 ## Preconditions
 
-This project assumes that the following software is installed:
+This project assumes that the following software is installed on an OSX / Linux system:
 
 - Python 3 (anaconda)
 - Node.js / npm
@@ -24,7 +24,7 @@ A startup script for mongodb can be found in _/scripts/start-scripts_.
 In order for this script to work, the folders that are indicated in the file mongod.conf must exist.
 
 ### 3. Initialize mongodb
-Run the create_initial_data.py script in _/scripts/initialize-scripts/_:
+Run the create_initial_data.py script in _/scripts/initialize-scripts_
 
     python create_initial_data.py
 
@@ -34,19 +34,43 @@ This script creates the initial data needed for an application. Mainly it create
 >    Password: admin
 
 ### 4. Install npm dependencies
-From the _/frontend/_ folder run:
+From the _/frontend_ folder run
 
     npm install
 
 This will install all dependencies locally.
 
-### 5. Start backend and frontend
+### 5. Create mailer account
+The backend system will mail new users their passwords. The system has been tested using gmail. In the file /backend/app.py add the credentials for this account, e.g.
+
+    app.config['MAIL_USERNAME'] = 'athletemailerbot'  
+    app.config['MAIL_PASSWORD'] = 'af33afd89XFvSPp4mfaafwab'  
+
+When using gmail, you have to modify the security settings to allow less secure apps to have access to the account. This can be modified in [https://myaccount.google.com/](https://myaccount.google.com/) (menu item Security Settings).
+
+### 6. Start backend and frontend
 Run the start scripts _startBackend.sh_ and _startFrontend.sh_
 
-### 6. Create a club
-Open the address [http://localhost:8080](http://localhost:8080) in a browser and login as administrator. Open the (hamburger) menu on the left and add a new club (e.g. FC Ami). This club name will translate into the database name fc_ami (lowercase, spaces converted to underscores). This database name must be used in the next steps.
+### 7. Create a club
+Open the address [http://localhost:8080](http://localhost:8080) in a browser and login as administrator. Open the (hamburger) menu on the left and add a new club (e.g. FC Ami).
 
-### 7. Import data formats
+| ![admin menu](https://github.com/SaxionAMI/AthleteLoadMonitor/raw/main/resources/admin_menu.png)|
+|:--:|
+| *Admin menu* |
+
+| ![](https://github.com/SaxionAMI/AthleteLoadMonitor/raw/main/resources/added_club.png) |
+|:--:|
+| *Added club* |
+
+
+This club name will translate into the database name fc_ami (lowercase, spaces converted to underscores). This database name must be used in the next steps.
+
+|![database example](https://github.com/SaxionAMI/AthleteLoadMonitor/raw/main/resources/club_db_name.png)|
+|:--:|
+| *Database example* |
+
+
+### 8. Import data formats
 The import data formats are described in json files. An example is given in _scripts/initialize-scripts/data/fc_ami_config.json_. Per file the columns are described (including internal / database name, data resolvers etc).
 
 This configuration can be imported using the import_configuration script.
@@ -54,7 +78,7 @@ This configuration can be imported using the import_configuration script.
 
 Command to execute script:
 
-    python import configuration.py <file_name.json> <database_name>
+    python import_configuration.py <file_name.json> <database_name>
 
 Example:
 
@@ -64,7 +88,7 @@ Example:
 
 The import configuration has a specific structure. Detailed information can be found in the page [[Import System]]
 
-### 8. Import machine learning configuration
+### 9. Import machine learning configuration
 The machine learning configuration is also described as a json file.
 
 Command to execute script:
@@ -77,4 +101,13 @@ Example:
 
 **!IMPORTANT**
 
-Import configuration needs to have a specific structure. Detailed information can be found in the chapter "Machine learning"
+The import configuration needs to have a specific structure. Detailed information can be found in the chapter "Machine learning"
+
+### 10. Add a club administrator
+Finally, a club administrator must be created. This account can create accounts for the club coaches (Trainers) and teams. Both club admins and trainers can add players to teams and import data.
+
+The club administrator can be created by the system administrator using the web application.
+
+
+### ... Using the application
+Currently, it is possible to import data. This data will be matched against data from other sources. However, the import does not give feedback to the user on the progress of the import process.
