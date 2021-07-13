@@ -54,11 +54,11 @@ Run the start scripts _startBackend.sh_ and _startFrontend.sh_
 ### 7. Create a club
 Open the address [http://localhost:8080](http://localhost:8080) in a browser and login as administrator. Open the (hamburger) menu on the left and add a new club (e.g. FC Ami).
 
-| ![admin menu](https://github.com/SaxionAMI/AthleteLoadMonitor/raw/main/resources/admin_menu.png)|
+| <img src="https://github.com/SaxionAMI/AthleteLoadMonitor/raw/main/resources/admin_menu.png" width="500"/> |
 |:--:|
 | *Admin menu* |
 
-| ![](https://github.com/SaxionAMI/AthleteLoadMonitor/raw/main/resources/added_club.png) |
+| <img src="https://github.com/SaxionAMI/AthleteLoadMonitor/raw/main/resources/added_club.png" width="500"/> |
 |:--:|
 | *Added club* |
 
